@@ -1,0 +1,6 @@
+@HomeServeBid.API_HostAddress = http://localhost:5013
+
+GET {{HomeServeBid.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
