@@ -1,0 +1,51 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/worker/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>My Reviews</h1>
+            <p>Customer feedback on your work</p>
+        </header>
+
+        <div class="rating-summary">
+            <div class="rating-big">
+                <span class="rating-value">{{ averageRating }}</span>
+                <span class="rating-star">⭐</span>
+            </div>
+            <span class="rating-count">Based on {{ totalReviews }} reviews</span>
+        </div>
+
+        @if (isLoading) {
+        <div class="loading">Loading reviews...</div>
+        } @else if (reviews.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">⭐</span>
+            <h3>No Reviews Yet</h3>
+            <p>Complete tasks to receive reviews from customers</p>
+        </div>
+        } @else {
+        <div class="reviews-list">
+            @for (review of reviews; track review.id) {
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">{{ review.reviewerName.charAt(0) }}</div>
+                        <div class="reviewer-info">
+                            <span class="reviewer-name">{{ review.reviewerName }}</span>
+                            <span class="review-task">{{ review.taskTitle }}</span>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        @for (star of getStars(review.rating); track $index) {
+                        <span>{{ star }}</span>
+                        }
+                    </div>
+                </div>
+                <p class="review-comment">{{ review.comment }}</p>
+                <span class="review-date">{{ review.createdAt }}</span>
+            </div>
+            }
+        </div>
+        }
+    </main>
+</div>

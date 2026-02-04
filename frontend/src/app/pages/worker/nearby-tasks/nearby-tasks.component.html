@@ -1,0 +1,59 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/worker/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>Nearby Tasks</h1>
+            <p>Find and bid on tasks in your area</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Finding nearby tasks...</div>
+        } @else if (tasks.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">📍</span>
+            <h3>No Tasks Nearby</h3>
+            <p>Check back later for new tasks in your area</p>
+        </div>
+        } @else {
+        <div class="tasks-grid">
+            @for (task of tasks; track task.id) {
+            <div class="task-card">
+                <div class="task-header">
+                    <span class="task-category">{{ task.categoryName }}</span>
+                    <!-- <span class="task-distance">📍 {{ task.distance }}</span> -->
+                </div>
+                <h3>{{ task.title }}</h3>
+                <p class="task-desc">{{ task.description }}</p>
+                <div class="task-meta">
+                    <span>👤 {{ task.customerName }}</span>
+                    <span>📍 {{ task.address }}</span>
+                    <span>🕐 {{ task.createdAt }}</span>
+                </div>
+                <div class="task-footer">
+                    <span class="task-budget">₹{{ task.estimatedBudget }}</span>
+                    <button class="btn btn-primary" (click)="openBidModal(task)">Place Bid</button>
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        @if (selectedTask) {
+        <div class="modal-overlay" (click)="closeBidModal()">
+            <div class="modal" (click)="$event.stopPropagation()">
+                <h3>Place Bid for "{{ selectedTask.title }}"</h3>
+                <p class="modal-budget">Customer's Budget: ₹{{ selectedTask.estimatedBudget }}</p>
+                <div class="input-group">
+                    <label>Your Bid Amount (₹)</label>
+                    <input type="number" [(ngModel)]="bidAmount" class="input-field">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" (click)="closeBidModal()">Cancel</button>
+                    <button class="btn btn-primary" (click)="submitBid()">Submit Bid</button>
+                </div>
+            </div>
+        </div>
+        }
+    </main>
+</div>

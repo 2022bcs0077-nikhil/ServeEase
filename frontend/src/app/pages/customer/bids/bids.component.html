@@ -1,0 +1,60 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/customer/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>View Bids</h1>
+            <p>Review and accept bids from workers for your tasks</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading bids...</div>
+        } @else if (tasksWithBids.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">📋</span>
+            <h3>No Tasks Yet</h3>
+            <p>Post a task to start receiving bids from workers</p>
+            <a routerLink="/customer/post-task" class="btn btn-primary">Post a Task</a>
+        </div>
+        } @else {
+        @for (item of tasksWithBids; track item.task.id) {
+        <div class="task-card">
+            <div class="task-header">
+                <div>
+                    <h2>{{ item.task.title }}</h2>
+                    <div class="task-meta">
+                        <span class="badge">{{ item.task.categoryName }}</span>
+                        <span>Budget: ₹{{ item.task.estimatedBudget }}</span>
+                        <span>Posted: {{ item.task.createdAt }}</span>
+                    </div>
+                </div>
+                <span class="bid-count">{{ item.bids.length }} Bid(s)</span>
+            </div>
+            <div class="bids-list">
+                @for (bid of item.bids; track bid.id) {
+                <div class="bid-card">
+                    <div class="bid-worker">
+                        <div class="worker-avatar">{{ bid.workerName.charAt(0) }}</div>
+                        <div class="worker-info">
+                            <span class="worker-name">{{ bid.workerName }}</span>
+                            <span class="worker-rating">⭐ {{ bid.workerRating }}</span>
+                        </div>
+                    </div>
+                    <div class="bid-details">
+                        <p class="bid-message">{{ bid.proposal }}</p>
+                        <div class="bid-meta">
+                            <span>⏱️ {{ bid.estimatedHours }} hours</span>
+                        </div>
+                    </div>
+                    <div class="bid-action">
+                        <span class="bid-amount">₹{{ bid.amount }}</span>
+                        <button class="btn btn-primary btn-sm" (click)="acceptBid(bid.id)">Accept Bid</button>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+        }
+        }
+    </main>
+</div>

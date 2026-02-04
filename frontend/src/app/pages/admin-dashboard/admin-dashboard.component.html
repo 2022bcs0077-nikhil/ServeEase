@@ -1,0 +1,112 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Platform overview and management</p>
+            </div>
+            <span class="admin-badge">🛡️ Administrator</span>
+        </header>
+
+        @if (stats) {
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.totalUsers | number }}</span>
+                    <span class="stat-label">Total Users</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👷</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.totalWorkers | number }}</span>
+                    <span class="stat-label">Workers</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.openTasks }}</span>
+                    <span class="stat-label">Active Tasks</span>
+                </div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.pendingComplaints }}</span>
+                    <span class="stat-label">Open Complaints</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="revenue-card">
+            <div class="revenue-info">
+                <span class="revenue-label">Total Platform Revenue</span>
+                <span class="revenue-value">₹{{ stats.totalRevenue | number }}</span>
+            </div>
+        </section>
+        }
+
+        <section class="quick-actions">
+            <h2>Management</h2>
+            <div class="action-cards">
+                <a routerLink="/admin/workers" class="action-card">
+                    <span class="action-icon">👷</span>
+                    <span class="action-title">Manage Workers</span>
+                    <span class="action-desc">Verify and manage workers</span>
+                </a>
+                <a routerLink="/admin/tasks" class="action-card">
+                    <span class="action-icon">📋</span>
+                    <span class="action-title">All Tasks</span>
+                    <span class="action-desc">View and manage tasks</span>
+                </a>
+                <a routerLink="/admin/complaints" class="action-card">
+                    <span class="action-icon">⚠️</span>
+                    <span class="action-title">Complaints</span>
+                    <span class="action-desc">Handle user complaints</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="recent-users">
+            <div class="section-header">
+                <h2>Recent Users</h2>
+                <a routerLink="/admin/workers" class="view-all">View All →</a>
+            </div>
+
+            @if (isLoading) {
+            <div class="loading">Loading...</div>
+            } @else {
+            <div class="users-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (user of recentUsers; track user.id) {
+                        <tr>
+                            <td>{{ user.fullName }}</td>
+                            <td>{{ user.email }}</td>
+                            <td><span class="role-badge" [ngClass]="getRoleClass(user.role)">{{ user.roleName }}</span>
+                            </td>
+                            <td><span class="status-badge" [ngClass]="getStatusClass(user.isActive)">{{ user.isActive ?
+                                    'Active' : 'Inactive' }}</span></td>
+                            <td>{{ user.createdAt }}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </section>
+    </main>
+</div>

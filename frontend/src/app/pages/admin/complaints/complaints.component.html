@@ -1,0 +1,75 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>Complaints</h1>
+            <p>Handle user complaints and disputes</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading complaints...</div>
+        } @else {
+        <div class="complaints-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Task</th>
+                        <th>Filed By</th>
+                        <th>Against</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (complaint of complaints; track complaint.id) {
+                    <tr>
+                        <td>{{ complaint.subject }}</td>
+                        <td>{{ complaint.taskTitle }}</td>
+                        <td>{{ complaint.filedByName }}</td>
+                        <td>{{ complaint.againstName }}</td>
+                        <td>{{ complaint.createdAt }}</td>
+                        <td><span class="status-badge" [ngClass]="getStatusClass(complaint.status)">{{
+                                complaint.statusName
+                                }}</span></td>
+                        <td>
+                            @if (complaint.status === 0) {
+                            <button class="btn btn-sm btn-primary" (click)="openComplaint(complaint)">Review</button>
+                            } @else {
+                            <span class="resolved-text">Resolved</span>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+
+        @if (selectedComplaint) {
+        <div class="modal-overlay" (click)="closeComplaint()">
+            <div class="modal" (click)="$event.stopPropagation()">
+                <h3>Review Complaint</h3>
+                <div class="complaint-details">
+                    <p><strong>Subject:</strong> {{ selectedComplaint.subject }}</p>
+                    <p><strong>Task:</strong> {{ selectedComplaint.taskTitle }}</p>
+                    <p><strong>Filed By:</strong> {{ selectedComplaint.filedByName }}</p>
+                    <p><strong>Against:</strong> {{ selectedComplaint.againstName }}</p>
+                    <p><strong>Description:</strong> {{ selectedComplaint.description }}</p>
+                </div>
+                <div class="input-group">
+                    <label>Your Response</label>
+                    <textarea [(ngModel)]="responseText" class="input-field" rows="3"
+                        placeholder="Enter your resolution response..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" (click)="closeComplaint()">Cancel</button>
+                    <button class="btn btn-primary" (click)="resolveComplaint()">Mark Resolved</button>
+                </div>
+            </div>
+        </div>
+        }
+    </main>
+</div>

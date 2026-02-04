@@ -1,0 +1,65 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <a routerLink="/customer/dashboard" class="back-link">← Back to Dashboard</a>
+                <h1>Complaints</h1>
+                <p>Report issues and track their resolution</p>
+            </div>
+            <button class="btn btn-primary" (click)="showForm = true">+ File Complaint</button>
+        </header>
+
+        @if (showForm) {
+        <div class="complaint-form">
+            <h3>File a New Complaint</h3>
+            <form (ngSubmit)="submitComplaint()">
+                <div class="input-group">
+                    <label>Subject</label>
+                    <input type="text" [(ngModel)]="newComplaint.subject" name="subject" class="input-field"
+                        placeholder="Brief subject" required>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea [(ngModel)]="newComplaint.description" name="description" class="input-field" rows="4"
+                        placeholder="Describe the issue in detail" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                </div>
+            </form>
+        </div>
+        }
+
+        @if (isLoading) {
+        <div class="loading">Loading complaints...</div>
+        } @else if (complaints.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">📝</span>
+            <h3>No Complaints</h3>
+            <p>You haven't filed any complaints</p>
+        </div>
+        } @else {
+        <div class="complaints-list">
+            @for (complaint of complaints; track complaint.id) {
+            <div class="complaint-card">
+                <div class="complaint-header">
+                    <h3>{{ complaint.subject }}</h3>
+                    <span class="status-badge" [class.open]="complaint.status === 0"
+                        [class.resolved]="complaint.status === 1">{{ complaint.statusName }}</span>
+                </div>
+                <p class="complaint-task">Task: {{ complaint.taskTitle }}</p>
+                <p class="complaint-date">Filed on {{ complaint.createdAt }}</p>
+                @if (complaint.resolution) {
+                <div class="complaint-response">
+                    <strong>Admin Response:</strong>
+                    <p>{{ complaint.resolution }}</p>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        }
+    </main>
+</div>

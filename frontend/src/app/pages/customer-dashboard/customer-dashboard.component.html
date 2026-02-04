@@ -1,0 +1,107 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Welcome back, {{ userName }}!</h1>
+                <p>Manage your service requests and track ongoing tasks</p>
+            </div>
+            <a routerLink="/customer/post-task" class="btn btn-primary">
+                <span>➕</span> Post New Task
+            </a>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.activeTasks }}</span>
+                    <span class="stat-label">Active Tasks</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.completedTasks }}</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.pendingBids }}</span>
+                    <span class="stat-label">Pending Bids</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-value">₹{{ stats.totalSpent | number }}</span>
+                    <span class="stat-label">Total Spent</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-cards">
+                <a routerLink="/customer/post-task" class="action-card">
+                    <span class="action-icon">➕</span>
+                    <span class="action-title">Post Task</span>
+                    <span class="action-desc">Request a new service</span>
+                </a>
+                <a routerLink="/customer/bids" class="action-card">
+                    <span class="action-icon">📋</span>
+                    <span class="action-title">View Bids</span>
+                    <span class="action-desc">Review worker proposals</span>
+                </a>
+                <a routerLink="/customer/active-task" class="action-card">
+                    <span class="action-icon">⚡</span>
+                    <span class="action-title">Active Task</span>
+                    <span class="action-desc">Track current work</span>
+                </a>
+                <a routerLink="/customer/payments" class="action-card">
+                    <span class="action-icon">💳</span>
+                    <span class="action-title">Payments</span>
+                    <span class="action-desc">View transaction history</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="recent-tasks">
+            <div class="section-header">
+                <h2>Recent Tasks</h2>
+                <a routerLink="/customer/bids" class="view-all">View All →</a>
+            </div>
+
+            @if (isLoading) {
+            <div class="loading">Loading...</div>
+            } @else {
+            <div class="tasks-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Worker</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (task of recentTasks; track task.id) {
+                        <tr>
+                            <td>{{ task.title }}</td>
+                            <td>{{ task.assignedWorkerName || 'Unassigned' }}</td>
+                            <td>{{ task.createdAt }}</td>
+                            <td><span class="status-badge" [ngClass]="getStatusClass(task.status)">{{ task.statusName
+                                    }}</span></td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </section>
+    </main>
+</div>

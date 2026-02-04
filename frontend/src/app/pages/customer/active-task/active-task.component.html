@@ -1,0 +1,50 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/customer/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>Active Task</h1>
+            <p>Track your ongoing service</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading...</div>
+        } @else if (!activeTask) {
+        <div class="empty-state">
+            <span class="empty-icon">⚡</span>
+            <h3>No Active Task</h3>
+            <p>You don't have any ongoing task at the moment</p>
+            <a routerLink="/customer/post-task" class="btn btn-primary">Post a Task</a>
+        </div>
+        } @else {
+        <div class="task-details">
+            <div class="task-card">
+                <div class="task-status">
+                    <span class="status-badge active">{{ activeTask.statusName }}</span>
+                </div>
+                <h2>{{ activeTask.title }}</h2>
+                <span class="task-category">{{ activeTask.categoryName }}</span>
+            </div>
+
+            <div class="worker-card">
+                <h3>Assigned Worker</h3>
+                <div class="worker-info">
+                    <div class="worker-avatar">{{ (activeTask.assignedWorkerName || 'W').charAt(0) }}</div>
+                    <div class="worker-details">
+                        <span class="worker-name">{{ activeTask.assignedWorkerName }}</span>
+                        <span class="worker-rating">⭐ {{ activeTask.workerRating || 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-info">
+                    <span class="payment-label">Agreed Amount</span>
+                    <span class="payment-amount">₹{{ activeTask.finalPrice || activeTask.estimatedBudget }}</span>
+                </div>
+                <button class="btn btn-primary btn-lg" (click)="completeTask()">Mark as Complete & Pay</button>
+            </div>
+        </div>
+        }
+    </main>
+</div>

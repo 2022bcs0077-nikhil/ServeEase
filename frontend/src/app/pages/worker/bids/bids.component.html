@@ -1,0 +1,51 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/worker/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>My Bids</h1>
+            <p>Track your submitted proposals</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading bids...</div>
+        } @else if (bids.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">🎯</span>
+            <h3>No Bids Yet</h3>
+            <p>Start bidding on nearby tasks to get work</p>
+            <a routerLink="/worker/nearby-tasks" class="btn btn-primary">Find Tasks</a>
+        </div>
+        } @else {
+        <div class="bids-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Bid Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (bid of bids; track bid.id) {
+                    <tr>
+                        <td>{{ bid.taskTitle }}</td>
+                        <td class="amount">₹{{ bid.amount }}</td>
+                        <td>{{ bid.createdAt }}</td>
+                        <td><span class="status-badge" [ngClass]="getStatusClass(bid.status)">{{ bid.statusName
+                                }}</span></td>
+                        <td>
+                            @if (bid.status === 0) {
+                            <button class="btn btn-sm btn-danger" (click)="withdrawBid(bid.id)">Withdraw</button>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </main>
+</div>

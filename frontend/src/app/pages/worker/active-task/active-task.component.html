@@ -1,0 +1,59 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/worker/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>Active Task</h1>
+            <p>Your current assignment</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading...</div>
+        } @else if (!activeTask) {
+        <div class="empty-state">
+            <span class="empty-icon">⚡</span>
+            <h3>No Active Task</h3>
+            <p>You don't have any ongoing task. Find tasks to bid on!</p>
+            <a routerLink="/worker/nearby-tasks" class="btn btn-primary">Find Tasks</a>
+        </div>
+        } @else {
+        <div class="task-details">
+            <div class="task-card">
+                <span class="status-badge active">{{ activeTask.statusName }}</span>
+                <h2>{{ activeTask.title }}</h2>
+                <span class="task-category">{{ activeTask.categoryName }}</span>
+            </div>
+
+            <div class="customer-card">
+                <h3>Customer Details</h3>
+                <div class="customer-info">
+                    <div class="info-row"><span class="label">Name:</span><span class="value">{{
+                            activeTask.customerName }}</span></div>
+                    <div class="info-row"><span class="label">Phone:</span><a href="tel:{{ activeTask.customerPhone }}"
+                            class="value phone">{{ activeTask.customerPhone || 'N/A' }}</a></div>
+                    <div class="info-row"><span class="label">Address:</span><span class="value">{{
+                            activeTask.address }}</span></div>
+                </div>
+            </div>
+
+            <div class="actions-card">
+                <h3>Update Status</h3>
+                <div class="action-buttons">
+                    <!-- Assuming backend handles status progression logic simplistically or we just have start/complete for now -->
+                    @if (activeTask.status === 1) {
+                    <button class="btn btn-primary" (click)="updateStatus(2)">▶ Start Task</button>
+                    }
+                    @if (activeTask.status === 2) {
+                    <button class="btn btn-primary" (click)="completeTask()">✅ Mark Complete</button>
+                    }
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <span class="payment-label">You will receive</span>
+                <span class="payment-amount">₹{{ activeTask.finalPrice || activeTask.estimatedBudget }}</span>
+            </div>
+        </div>
+        }
+    </main>
+</div>

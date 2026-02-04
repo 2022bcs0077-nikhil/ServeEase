@@ -1,0 +1,48 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/customer/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>Payment History</h1>
+            <p>View all your transactions</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading payments...</div>
+        } @else if (payments.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">💳</span>
+            <h3>No Payments Yet</h3>
+            <p>Your payment history will appear here</p>
+        </div>
+        } @else {
+        <div class="payments-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Worker</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (payment of payments; track payment.id) {
+                    <tr>
+                        <td>{{ payment.taskTitle }}</td>
+                        <td>{{ payment.workerName }}</td>
+                        <td class="amount">₹{{ payment.amount }}</td>
+                        <td>{{ payment.createdAt }}</td>
+                        <td>{{ payment.paymentMethod || 'N/A' }}</td>
+                        <td><span class="status-badge" [ngClass]="getStatusClass(payment.status)">{{ payment.statusName
+                                }}</span></td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </main>
+</div>

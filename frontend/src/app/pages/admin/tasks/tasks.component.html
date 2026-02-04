@@ -1,0 +1,43 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+        <header class="page-header">
+            <a routerLink="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+            <h1>All Tasks</h1>
+            <p>Monitor all platform tasks</p>
+        </header>
+
+        @if (isLoading) {
+        <div class="loading">Loading tasks...</div>
+        } @else {
+        <div class="tasks-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Customer</th>
+                        <th>Worker</th>
+                        <th>Amount</th>
+                        <th>Created</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (task of tasks; track task.id) {
+                    <tr>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.customerName }}</td>
+                        <td>{{ task.assignedWorkerName || 'Unassigned' }}</td>
+                        <td class="amount">₹{{ task.finalPrice || task.estimatedBudget }}</td>
+                        <td>{{ task.createdAt }}</td>
+                        <td><span class="status-badge" [ngClass]="getStatusClass(task.status)">{{ task.statusName
+                                }}</span>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </main>
+</div>

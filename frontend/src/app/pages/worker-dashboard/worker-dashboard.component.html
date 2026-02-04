@@ -1,0 +1,101 @@
+<div class="dashboard-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Welcome, {{ userName }}!</h1>
+                <p>Find nearby tasks and grow your business</p>
+            </div>
+            <div class="rating-badge">
+                <span class="star">⭐</span>
+                <span class="rating-value">{{ stats.rating }}</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.activeTasks }}</span>
+                    <span class="stat-label">Active Task</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.completedTasks }}</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.pendingBids }}</span>
+                    <span class="stat-label">Pending Bids</span>
+                </div>
+            </div>
+            <div class="stat-card earnings">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-value">₹{{ stats.earnings | number }}</span>
+                    <span class="stat-label">Total Earnings</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-cards">
+                <a routerLink="/worker/nearby-tasks" class="action-card">
+                    <span class="action-icon">📍</span>
+                    <span class="action-title">Find Tasks</span>
+                    <span class="action-desc">Browse nearby jobs</span>
+                </a>
+                <a routerLink="/worker/bids" class="action-card">
+                    <span class="action-icon">🎯</span>
+                    <span class="action-title">My Bids</span>
+                    <span class="action-desc">Track your proposals</span>
+                </a>
+                <a routerLink="/worker/active-task" class="action-card">
+                    <span class="action-icon">⚡</span>
+                    <span class="action-title">Active Task</span>
+                    <span class="action-desc">Current assignment</span>
+                </a>
+                <a routerLink="/worker/reviews" class="action-card">
+                    <span class="action-icon">⭐</span>
+                    <span class="action-title">Reviews</span>
+                    <span class="action-desc">Customer feedback</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="nearby-tasks">
+            <div class="section-header">
+                <h2>Nearby Tasks</h2>
+                <a routerLink="/worker/nearby-tasks" class="view-all">View All →</a>
+            </div>
+
+            @if (isLoading) {
+            <div class="loading">Loading...</div>
+            } @else {
+            <div class="job-cards">
+                @for (job of pendingJobs; track job.id) {
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>{{ job.title }}</h3>
+                        <span class="job-budget">₹{{ job.estimatedBudget }}</span>
+                    </div>
+                    <div class="job-meta">
+                        <span>👤 {{ job.customerName }}</span>
+                        <!-- <span>📍 {{ job.distance }}</span> -->
+                        <span>🕐 {{ job.createdAt }}</span>
+                    </div>
+                    <a routerLink="/worker/nearby-tasks" class="btn btn-primary btn-sm">Place Bid</a>
+                </div>
+                }
+            </div>
+            }
+        </section>
+    </main>
+</div>

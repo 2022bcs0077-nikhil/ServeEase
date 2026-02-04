@@ -1,0 +1,206 @@
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-light);
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 32px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+
+    .back-link {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-block;
+        margin-bottom: 16px;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: var(--text-secondary);
+    }
+}
+
+.loading,
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+}
+
+.empty-state {
+    .empty-icon {
+        font-size: 4rem;
+        display: block;
+        margin-bottom: 16px;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+    }
+}
+
+.task-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.task-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .task-meta {
+        display: flex;
+        gap: 16px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+
+    .badge {
+        background: var(--primary);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+}
+
+.bid-count {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.bids-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bid-card {
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 20px;
+    align-items: center;
+}
+
+.bid-worker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.worker-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.worker-info {
+    display: flex;
+    flex-direction: column;
+
+    .worker-name {
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .worker-rating {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+}
+
+.bid-details {
+    .bid-message {
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .bid-meta {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+}
+
+.bid-action {
+    text-align: right;
+
+    .bid-amount {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+    .bid-card {
+        grid-template-columns: 1fr;
+    }
+
+    .bid-action {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
