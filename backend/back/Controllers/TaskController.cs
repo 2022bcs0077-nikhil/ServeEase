@@ -96,6 +96,17 @@ namespace back.Controllers
             return Ok(result);
         }
 
+        [HttpGet("worker/assigned")]
+        [Authorize(Roles = "Worker")]
+        public async Task<IActionResult> GetAssignedTasks(
+            [FromQuery] ServiceTaskStatus? status,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10)
+        {
+            var result = await _taskService.GetAssignedTasksAsync(GetUserId(), status, page, pageSize);
+            return Ok(result);
+        }
+
         [HttpGet("search")]
         public async Task<IActionResult> Search([FromQuery] TaskSearchDto searchDto)
         {

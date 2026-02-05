@@ -54,6 +54,16 @@
                             placeholder="Enter your address" required>
                     </div>
                     <div class="input-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" [(ngModel)]="task.city" name="city" class="input-field"
+                            placeholder="Enter your city" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="zipCode">Zip Code *</label>
+                        <input type="text" id="zipCode" [(ngModel)]="task.zipCode" name="zipCode" class="input-field"
+                            placeholder="Enter your zip code" required>
+                    </div>
+                    <div class="input-group">
                         <label for="date">Preferred Date</label>
                         <input type="date" id="date" [(ngModel)]="task.preferredDate" name="preferredDate"
                             class="input-field">

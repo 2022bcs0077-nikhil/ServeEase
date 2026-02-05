@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace back.Migrations
 {
     /// <inheritdoc />
-    public partial class FixPasswordHash : Migration
+    public partial class cha : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,46 +16,42 @@ namespace back.Migrations
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9638));
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6948));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9645));
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6951));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9647));
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6952));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 4,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9649));
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6953));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 5,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9651));
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6954));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 6,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 9, 2, 14, 273, DateTimeKind.Utc).AddTicks(9653));
-
-            // Fix password hash for all users
-            var passwordHash = BCrypt.Net.BCrypt.HashPassword("Test@123");
-            migrationBuilder.Sql($"UPDATE Users SET PasswordHash = '{passwordHash}'");
+                value: new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6955));
         }
 
         /// <inheritdoc />
@@ -66,42 +62,42 @@ namespace back.Migrations
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5765));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8091));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5769));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8095));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5770));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8096));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 4,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5771));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8097));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 5,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5773));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8098));
 
             migrationBuilder.UpdateData(
                 table: "ServiceCategories",
                 keyColumn: "Id",
                 keyValue: 6,
                 column: "CreatedAt",
-                value: new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5774));
+                value: new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8099));
         }
     }
 }

@@ -12,8 +12,8 @@ using back.Data;
 namespace back.Migrations
 {
     [DbContext(typeof(ServEaseDbContext))]
-    [Migration("20260204061609_fixxer")]
-    partial class fixxer
+    [Migration("20260205041108_check")]
+    partial class check
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -77,6 +77,80 @@ namespace back.Migrations
                         .IsUnique();
 
                     b.ToTable("Bids");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 1800m,
+                            CreatedAt = new DateTime(2024, 1, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 2,
+                            Proposal = "I can fix your AC. Will do full service.",
+                            Status = 1,
+                            TaskId = 1,
+                            WorkerId = 1,
+                            WorkerUserId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 2000m,
+                            CreatedAt = new DateTime(2024, 1, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 3,
+                            Proposal = "Complete AC service with warranty.",
+                            Status = 1,
+                            TaskId = 1,
+                            WorkerId = 2,
+                            WorkerUserId = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 1200m,
+                            CreatedAt = new DateTime(2024, 1, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 1,
+                            Proposal = "Quick tap repair. Same day service.",
+                            Status = 1,
+                            TaskId = 2,
+                            WorkerId = 2,
+                            WorkerUserId = 5
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 800m,
+                            CreatedAt = new DateTime(2024, 1, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 1,
+                            Proposal = "Switch repair with quality parts.",
+                            Status = 2,
+                            TaskId = 3,
+                            WorkerId = 1,
+                            WorkerUserId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Amount = 2800m,
+                            CreatedAt = new DateTime(2024, 1, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 6,
+                            Proposal = "Professional deep cleaning service.",
+                            Status = 2,
+                            TaskId = 4,
+                            WorkerId = 2,
+                            WorkerUserId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Amount = 1000m,
+                            CreatedAt = new DateTime(2024, 1, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EstimatedHours = 2,
+                            Proposal = "Expert drain unclogging.",
+                            Status = 2,
+                            TaskId = 5,
+                            WorkerId = 2,
+                            WorkerUserId = 5
+                        });
                 });
 
             modelBuilder.Entity("back.Models.Entities.Complaint", b =>
@@ -200,6 +274,38 @@ namespace back.Migrations
                     b.HasIndex("WorkerId");
 
                     b.ToTable("Payments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 2800m,
+                            CompletedAt = new DateTime(2024, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 2,
+                            PaymentMethod = "UPI",
+                            PlatformFee = 280m,
+                            Status = 3,
+                            TaskId = 4,
+                            TransactionId = "TXN001",
+                            WorkerAmount = 2520m,
+                            WorkerId = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 1000m,
+                            CompletedAt = new DateTime(2024, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 3,
+                            PaymentMethod = "Card",
+                            PlatformFee = 100m,
+                            Status = 3,
+                            TaskId = 5,
+                            TransactionId = "TXN002",
+                            WorkerAmount = 900m,
+                            WorkerId = 5
+                        });
                 });
 
             modelBuilder.Entity("back.Models.Entities.RefreshToken", b =>
@@ -285,6 +391,32 @@ namespace back.Migrations
                         .IsUnique();
 
                     b.ToTable("Reviews");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Comment = "Excellent cleaning! Very thorough and professional.",
+                            CreatedAt = new DateTime(2024, 1, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsVisible = true,
+                            IsWorkerReview = false,
+                            Rating = 5,
+                            RevieweeId = 5,
+                            ReviewerId = 2,
+                            TaskId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Comment = "Fixed the drain quickly. Great work!",
+                            CreatedAt = new DateTime(2024, 1, 12, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsVisible = true,
+                            IsWorkerReview = false,
+                            Rating = 5,
+                            RevieweeId = 5,
+                            ReviewerId = 3,
+                            TaskId = 5
+                        });
                 });
 
             modelBuilder.Entity("back.Models.Entities.ServiceCategoryEntity", b =>
@@ -322,7 +454,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9207),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8091),
                             Description = "Home cleaning, deep cleaning, office cleaning",
                             IconUrl = "cleaning.svg",
                             IsActive = true,
@@ -331,7 +463,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9211),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8095),
                             Description = "Pipe repair, leak fixing, bathroom fixtures",
                             IconUrl = "plumber.svg",
                             IsActive = true,
@@ -340,7 +472,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9212),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8096),
                             Description = "Wiring, switch repair, electrical installations",
                             IconUrl = "electrician.svg",
                             IsActive = true,
@@ -349,7 +481,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9214),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8097),
                             Description = "Furniture repair, woodwork, installations",
                             IconUrl = "carpenter.svg",
                             IsActive = true,
@@ -358,7 +490,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9215),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8098),
                             Description = "AC servicing, gas refill, installation",
                             IconUrl = "ac-repair.svg",
                             IsActive = true,
@@ -367,7 +499,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedAt = new DateTime(2026, 2, 4, 6, 16, 8, 156, DateTimeKind.Utc).AddTicks(9216),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 11, 8, 363, DateTimeKind.Utc).AddTicks(8099),
                             Description = "Washing machine, refrigerator, microwave repair",
                             IconUrl = "appliance.svg",
                             IsActive = true,
@@ -471,6 +603,108 @@ namespace back.Migrations
                     b.HasIndex("ParentTaskId");
 
                     b.ToTable("ServiceTasks");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "123 Koramangala",
+                            Category = 5,
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 2,
+                            Description = "My AC is running but not cooling the room. Needs servicing.",
+                            EstimatedBudget = 2000m,
+                            Latitude = 12.9352,
+                            Longitude = 77.624499999999998,
+                            PreferredDate = new DateTime(2024, 2, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PreferredTimeSlot = "10:00 AM - 12:00 PM",
+                            Status = 1,
+                            Title = "AC Not Cooling",
+                            ZipCode = "560034"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "123 Koramangala",
+                            Category = 2,
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 2,
+                            Description = "Kitchen tap is leaking continuously. Need urgent repair.",
+                            EstimatedBudget = 1500m,
+                            Latitude = 12.9352,
+                            Longitude = 77.624499999999998,
+                            PreferredDate = new DateTime(2024, 2, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PreferredTimeSlot = "2:00 PM - 4:00 PM",
+                            Status = 1,
+                            Title = "Kitchen Tap Leaking",
+                            ZipCode = "560034"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "456 Indiranagar",
+                            AssignedAt = new DateTime(2024, 1, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            AssignedWorkerId = 1,
+                            Category = 3,
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 3,
+                            Description = "3 switches in bedroom not working. Need immediate fix.",
+                            EstimatedBudget = 1000m,
+                            FinalPrice = 800m,
+                            Latitude = 12.978400000000001,
+                            Longitude = 77.640799999999999,
+                            PreferredDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3,
+                            Title = "Electrical Switch Repair",
+                            ZipCode = "560038"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "123 Koramangala",
+                            AssignedAt = new DateTime(2024, 1, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            AssignedWorkerId = 2,
+                            Category = 1,
+                            City = "Bangalore",
+                            CompletedAt = new DateTime(2024, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 2,
+                            Description = "Full house deep cleaning required for 3BHK apartment.",
+                            EstimatedBudget = 3000m,
+                            FinalPrice = 2800m,
+                            Latitude = 12.9352,
+                            Longitude = 77.624499999999998,
+                            PreferredDate = new DateTime(2024, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            StartedAt = new DateTime(2024, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 5,
+                            Title = "Deep Home Cleaning",
+                            ZipCode = "560034"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "456 Indiranagar",
+                            AssignedAt = new DateTime(2024, 1, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            AssignedWorkerId = 2,
+                            Category = 2,
+                            City = "Bangalore",
+                            CompletedAt = new DateTime(2024, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 6, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 3,
+                            Description = "Bathroom drain pipe is blocked. Water not draining.",
+                            EstimatedBudget = 1200m,
+                            FinalPrice = 1000m,
+                            Latitude = 12.978400000000001,
+                            Longitude = 77.640799999999999,
+                            PreferredDate = new DateTime(2024, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            StartedAt = new DateTime(2024, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 5,
+                            Title = "Bathroom Pipe Repair",
+                            ZipCode = "560038"
+                        });
                 });
 
             modelBuilder.Entity("back.Models.Entities.User", b =>
@@ -563,10 +797,74 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Admin",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "1234567890",
                             Role = 3,
                             ZipCode = "400001"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "123 Koramangala",
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "customer1@test.com",
+                            FirstName = "Rahul",
+                            IsActive = true,
+                            IsEmailVerified = true,
+                            LastName = "Sharma",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
+                            Phone = "9876543210",
+                            Role = 1,
+                            ZipCode = "560034"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "456 Indiranagar",
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "customer2@test.com",
+                            FirstName = "Priya",
+                            IsActive = true,
+                            IsEmailVerified = true,
+                            LastName = "Mehta",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
+                            Phone = "9876543211",
+                            Role = 1,
+                            ZipCode = "560038"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "789 Whitefield",
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "worker1@test.com",
+                            FirstName = "Rajesh",
+                            IsActive = true,
+                            IsEmailVerified = true,
+                            LastName = "Kumar",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
+                            Phone = "9876543212",
+                            Role = 2,
+                            ZipCode = "560066"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "321 HSR Layout",
+                            City = "Bangalore",
+                            CreatedAt = new DateTime(2024, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "worker2@test.com",
+                            FirstName = "Mohan",
+                            IsActive = true,
+                            IsEmailVerified = true,
+                            LastName = "Singh",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
+                            Phone = "9876543213",
+                            Role = 2,
+                            ZipCode = "560102"
                         });
                 });
 
@@ -633,6 +931,40 @@ namespace back.Migrations
                         .IsUnique();
 
                     b.ToTable("WorkerProfiles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AverageRating = 4.7999999999999998,
+                            Bio = "Experienced AC technician with 8+ years of experience",
+                            CompletedTasks = 45,
+                            CreatedAt = new DateTime(2024, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ExperienceYears = 8,
+                            HourlyRate = 500m,
+                            IsVerified = true,
+                            ServiceCategories = "5",
+                            ServiceRadius = 10.0,
+                            Status = 1,
+                            TotalReviews = 25,
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AverageRating = 4.9000000000000004,
+                            Bio = "Professional plumber specializing in residential and commercial work",
+                            CompletedTasks = 62,
+                            CreatedAt = new DateTime(2024, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ExperienceYears = 10,
+                            HourlyRate = 400m,
+                            IsVerified = true,
+                            ServiceCategories = "2",
+                            ServiceRadius = 10.0,
+                            Status = 1,
+                            TotalReviews = 38,
+                            UserId = 5
+                        });
                 });
 
             modelBuilder.Entity("back.Models.Entities.Bid", b =>

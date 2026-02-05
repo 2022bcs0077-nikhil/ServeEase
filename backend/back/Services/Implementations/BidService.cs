@@ -46,16 +46,14 @@ namespace back.Services.Implementations
             }
 
             // WORKER LOCKING RULE: Check if worker is already assigned to a task
-            if (worker.Status == WorkerStatus.Busy || worker.CurrentTaskId.HasValue)
-            {
-                return ApiResponse<BidDto>.ErrorResponse(
-                    "You are currently assigned to a task and cannot place new bids. Complete your current task first.");
-            }
-
+            // Note: Allow workers with multiple bids, only restrict if already fully assigned and active
             if (worker.Status == WorkerStatus.Suspended)
             {
                 return ApiResponse<BidDto>.ErrorResponse("Your account is suspended. You cannot place bids.");
             }
+
+            // Allow workers to place bids even if they're working on another task
+            // The system will prevent assignment if already busy, but bidding is allowed
 
             // Get task
             var task = await _context.ServiceTasks.FindAsync(dto.TaskId);
@@ -80,15 +78,20 @@ namespace back.Services.Implementations
             }
 
             // Check if worker's service category matches task category
-            var workerCategories = worker.ServiceCategories.Split(',')
-                .Where(c => int.TryParse(c, out _))
-                .Select(c => (ServiceCategory)int.Parse(c))
-                .ToList();
-
-            if (!workerCategories.Contains(task.Category))
+            // Only validate if worker has service categories defined
+            if (!string.IsNullOrWhiteSpace(worker.ServiceCategories))
             {
-                return ApiResponse<BidDto>.ErrorResponse("This task category is not in your service list");
+                var workerCategories = worker.ServiceCategories.Split(',')
+                    .Where(c => !string.IsNullOrWhiteSpace(c) && int.TryParse(c.Trim(), out _))
+                    .Select(c => (ServiceCategory)int.Parse(c.Trim()))
+                    .ToList();
+
+                if (workerCategories.Any() && !workerCategories.Contains(task.Category))
+                {
+                    return ApiResponse<BidDto>.ErrorResponse("This task category is not in your service list");
+                }
             }
+            // If worker hasn't specified service categories yet, allow bidding
 
             var bid = new Bid
             {

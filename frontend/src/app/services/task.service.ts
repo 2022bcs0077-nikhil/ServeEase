@@ -92,6 +92,17 @@ export class TaskService {
             .pipe(map(r => r.data));
     }
 
+    getAssignedTasks(status?: number, page = 1, pageSize = 10): Observable<PagedResult<TaskDto>> {
+        let params = new HttpParams()
+            .set('page', page.toString())
+            .set('pageSize', pageSize.toString());
+        if (status !== undefined) {
+            params = params.set('status', status.toString());
+        }
+        return this.http.get<ApiResponse<PagedResult<TaskDto>>>(`${this.apiUrl}/worker/assigned`, { params })
+            .pipe(map(r => r.data));
+    }
+
     getTaskById(id: number): Observable<TaskDto> {
         return this.http.get<ApiResponse<TaskDto>>(`${this.apiUrl}/${id}`)
             .pipe(map(r => r.data));

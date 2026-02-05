@@ -162,6 +162,44 @@ namespace back.Services.Implementations
         public async Task<ApiResponse<PagedResponse<TaskListDto>>> GetWorkerTasksAsync(
             int workerId, ServiceTaskStatus? status, int page, int pageSize)
         {
+            var worker = await _context.WorkerProfiles
+                .Include(w => w.User)
+                .FirstOrDefaultAsync(w => w.UserId == workerId);
+            if (worker == null)
+            {
+                return ApiResponse<PagedResponse<TaskListDto>>.ErrorResponse("Worker profile not found");
+            }
+
+            // Get open tasks matching the worker's zipcode (from their user profile)
+            var query = _context.ServiceTasks
+                .Include(t => t.Bids)
+                .Where(t => t.Status == ServiceTaskStatus.Open && t.ZipCode == worker.User.ZipCode)
+                .AsQueryable();
+
+            if (status.HasValue)
+            {
+                query = query.Where(t => t.Status == status.Value);
+            }
+
+            var totalCount = await query.CountAsync();
+            var tasks = await query
+                .OrderByDescending(t => t.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return ApiResponse<PagedResponse<TaskListDto>>.SuccessResponse(new PagedResponse<TaskListDto>
+            {
+                Items = tasks.Select(MapToListDto).ToList(),
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            });
+        }
+
+        public async Task<ApiResponse<PagedResponse<TaskListDto>>> GetAssignedTasksAsync(
+            int workerId, ServiceTaskStatus? status, int page, int pageSize)
+        {
             var worker = await _context.WorkerProfiles.FirstOrDefaultAsync(w => w.UserId == workerId);
             if (worker == null)
             {

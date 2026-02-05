@@ -49,8 +49,9 @@ export class PostTaskComponent implements OnInit {
     }
 
     onSubmit(): void {
-        if (!this.task.title || !this.task.description || !this.task.category || !this.task.address) {
-            this.errorMessage = 'Please fill all required fields';
+        if (!this.task.title || !this.task.description || !this.task.category || !this.task.address 
+            || !this.task.city || !this.task.zipCode) {
+            this.errorMessage = 'Please fill all required fields (Title, Description, Category, Address, City, and Zip Code)';
             return;
         }
 

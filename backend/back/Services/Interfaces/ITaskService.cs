@@ -12,6 +12,7 @@ namespace back.Services.Interfaces
         Task<ApiResponse<bool>> DeleteAsync(int taskId, int userId);
         Task<ApiResponse<PagedResponse<TaskListDto>>> GetCustomerTasksAsync(int customerId, ServiceTaskStatus? status, int page, int pageSize);
         Task<ApiResponse<PagedResponse<TaskListDto>>> GetWorkerTasksAsync(int workerId, ServiceTaskStatus? status, int page, int pageSize);
+        Task<ApiResponse<PagedResponse<TaskListDto>>> GetAssignedTasksAsync(int workerId, ServiceTaskStatus? status, int page, int pageSize);
         Task<ApiResponse<PagedResponse<TaskListDto>>> SearchTasksAsync(TaskSearchDto searchDto);
         Task<ApiResponse<PagedResponse<TaskListDto>>> GetNearbyOpenTasksAsync(int workerId, double latitude, double longitude, double radiusKm, int page, int pageSize);
         Task<ApiResponse<ServiceTaskDto>> UpdateStatusAsync(int taskId, int userId, UpdateTaskStatusDto dto);

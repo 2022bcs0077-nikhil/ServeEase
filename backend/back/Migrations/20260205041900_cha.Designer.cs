@@ -12,8 +12,8 @@ using back.Data;
 namespace back.Migrations
 {
     [DbContext(typeof(ServEaseDbContext))]
-    [Migration("20260204070013_SeedData")]
-    partial class SeedData
+    [Migration("20260205041900_cha")]
+    partial class cha
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -454,7 +454,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5765),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6948),
                             Description = "Home cleaning, deep cleaning, office cleaning",
                             IconUrl = "cleaning.svg",
                             IsActive = true,
@@ -463,7 +463,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5769),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6951),
                             Description = "Pipe repair, leak fixing, bathroom fixtures",
                             IconUrl = "plumber.svg",
                             IsActive = true,
@@ -472,7 +472,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5770),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6952),
                             Description = "Wiring, switch repair, electrical installations",
                             IconUrl = "electrician.svg",
                             IsActive = true,
@@ -481,7 +481,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5771),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6953),
                             Description = "Furniture repair, woodwork, installations",
                             IconUrl = "carpenter.svg",
                             IsActive = true,
@@ -490,7 +490,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5773),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6954),
                             Description = "AC servicing, gas refill, installation",
                             IconUrl = "ac-repair.svg",
                             IsActive = true,
@@ -499,7 +499,7 @@ namespace back.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedAt = new DateTime(2026, 2, 4, 7, 0, 12, 238, DateTimeKind.Utc).AddTicks(5774),
+                            CreatedAt = new DateTime(2026, 2, 5, 4, 18, 59, 599, DateTimeKind.Utc).AddTicks(6955),
                             Description = "Washing machine, refrigerator, microwave repair",
                             IconUrl = "appliance.svg",
                             IsActive = true,
@@ -797,7 +797,7 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Admin",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "1234567890",
                             Role = 3,
                             ZipCode = "400001"
@@ -813,7 +813,7 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Sharma",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "9876543210",
                             Role = 1,
                             ZipCode = "560034"
@@ -829,7 +829,7 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Mehta",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "9876543211",
                             Role = 1,
                             ZipCode = "560038"
@@ -845,7 +845,7 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Kumar",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "9876543212",
                             Role = 2,
                             ZipCode = "560066"
@@ -861,7 +861,7 @@ namespace back.Migrations
                             IsActive = true,
                             IsEmailVerified = true,
                             LastName = "Singh",
-                            PasswordHash = "$2a$11$Zqu7onNGGp14XZGey7.W4uabHRAKSpomccMVk5BFWpDv.7U9tFA0C",
+                            PasswordHash = "$2a$11$G5m.oKMcidwOdPjPVQzfXezcjZ.9NYGGbqPYlADEuaDNCSOXN4Mj.",
                             Phone = "9876543213",
                             Role = 2,
                             ZipCode = "560102"
